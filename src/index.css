@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+    /* Brand Colors */
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-secondary: #64748b;
+    --color-accent: #0ea5e9;
+    --color-background: #f8fafc;
+    --color-surface: #ffffff;
+    --color-text-main: #0f172a;
+    --color-text-muted: #475569;
+
+    /* Font Family */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+    /* Keyframes for animations */
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+        }
+
+        70% {
+            box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+        }
+    }
+}
+
+/* Custom Utilities that might still be useful or for complex animations */
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-custom {
+    animation: pulse 1.5s infinite;
+}
+
+@layer utilities {
+    .text-gradient {
+        @apply bg-gradient-to-br from-blue-600 to-sky-500 bg-clip-text text-transparent;
+    }
+}
